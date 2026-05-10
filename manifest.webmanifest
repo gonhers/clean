@@ -1,0 +1,19 @@
+{
+  "name": "clean&deco Showroom",
+  "short_name": "clean&deco",
+  "description": "Showroom interactivo con catálogo, carrito y checkout de prueba para productos de limpieza.",
+  "lang": "es-AR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ebe4d9",
+  "theme_color": "#1f1b17",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

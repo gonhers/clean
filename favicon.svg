@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="clean and deco">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24201c" />
+      <stop offset="100%" stop-color="#4a433b" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#f8f4ee" />
+  <rect x="28" y="28" width="200" height="200" rx="44" fill="url(#g)" />
+  <text
+    x="128"
+    y="144"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="70"
+    font-weight="700"
+    fill="#f7f2eb"
+  >
+    C&amp;D
+  </text>
+</svg>

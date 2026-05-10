@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clean&deco | Showroom interactivo de limpieza</title>
+    <meta
+      name="description"
+      content="Showroom interactivo de productos de limpieza con catálogo, carrito, checkout de prueba y experiencia lista para compartir con clientes."
+    />
+    <meta name="theme-color" content="#1f1b17" />
+    <meta property="og:title" content="clean&deco | Showroom interactivo de limpieza" />
+    <meta
+      property="og:description"
+      content="Una app web estática, elegante y lista para mostrar catálogo, carrito y checkout de prueba."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app-main">Saltar al contenido</a>
+
+    <noscript>
+      <div class="noscript-banner">
+        Esta experiencia necesita JavaScript para cargar catálogo, carrito y checkout.
+      </div>
+    </noscript>
+
+    <div class="app-shell">
+      <header class="app-topbar">
+        <a class="brand" href="#catalogo" data-view-target="catalog" aria-label="Inicio clean&deco">
+          <span class="brand-mark">C&amp;D</span>
+          <span class="brand-copy">
+            <strong>clean&deco</strong>
+            <small>Showroom interactivo</small>
+          </span>
+        </a>
+
+        <div class="topbar-status" aria-label="Estados del servicio">
+          <span class="status-pill">Entrega 24/48 h</span>
+          <span class="status-pill">Checkout de prueba</span>
+          <span class="status-pill">Atención por WhatsApp</span>
+        </div>
+
+        <nav class="view-switcher" aria-label="Vistas de la app">
+          <button class="view-tab is-active" type="button" data-view-target="catalog">
+            Catálogo
+          </button>
+          <button class="view-tab" type="button" data-view-target="checkout">
+            Checkout
+          </button>
+        </nav>
+
+        <button
+          class="cart-indicator"
+          id="cart-indicator"
+          type="button"
+          data-view-target="checkout"
+        >
+          <span>Carrito</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </header>
+
+      <main class="workspace" id="app-main">
+        <section class="workspace-view is-active" data-view="catalog">
+          <div class="catalog-workspace">
+            <aside class="side-panel">
+              <p class="eyebrow">Presentación comercial</p>
+              <h1>Un showroom prolijo, rápido y listo para que tus clientes prueben.</h1>
+              <p class="side-text">
+                clean&amp;deco combina catálogo, carrito y checkout de prueba en una sola
+                experiencia. Es ideal para compartir por WhatsApp, mostrar en reuniones o
+                subir tal cual a un hosting estático.
+              </p>
+
+              <div class="info-card">
+                <strong>Cómo probarlo</strong>
+                <ol class="steps-list">
+                  <li>Filtrá o buscá un producto del catálogo.</li>
+                  <li>Agregalo al carrito para saltar al checkout.</li>
+                  <li>Completá el pedido de prueba y enviá el resumen.</li>
+                </ol>
+              </div>
+
+              <div class="info-card">
+                <strong>Categorías</strong>
+                <div class="category-stack" role="tablist" aria-label="Filtros de productos">
+                  <button class="category-button is-active" type="button" data-filter="todos">
+                    Todos
+                  </button>
+                  <button class="category-button" type="button" data-filter="cocina">
+                    Cocina
+                  </button>
+                  <button class="category-button" type="button" data-filter="textiles">
+                    Textiles
+                  </button>
+                  <button class="category-button" type="button" data-filter="bano">
+                    Baño
+                  </button>
+                  <button class="category-button" type="button" data-filter="pisos">
+                    Pisos
+                  </button>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <strong>Soporte comercial</strong>
+                <ul class="support-list">
+                  <li><a href="https://wa.me/?text=Hola%2C%20quiero%20ver%20clean%26deco" target="_blank" rel="noreferrer">WhatsApp de atención</a></li>
+                  <li><a href="mailto:ventas@cleananddeco.com">ventas@cleananddeco.com</a></li>
+                  <li>Showroom estático listo para publicar</li>
+                </ul>
+              </div>
+            </aside>
+
+            <section class="catalog-surface" aria-labelledby="catalog-title">
+              <div class="surface-header">
+                <div class="surface-copy">
+                  <p class="eyebrow">Catálogo clean&amp;deco</p>
+                  <h2 id="catalog-title">Productos listos para sumar al carrito</h2>
+                  <p class="surface-text">
+                    Experiencia pensada para mostrar línea, intención de marca y flujo de compra
+                    sin depender de un backend.
+                  </p>
+                </div>
+
+                <div class="surface-meta">
+                  <span id="selected-filter-label">Todos</span>
+                  <strong id="selected-count">0 productos</strong>
+                </div>
+              </div>
+
+              <div class="catalog-toolbar" aria-label="Herramientas del catálogo">
+                <label class="search-field" for="catalog-search">
+                  <span>Buscar</span>
+                  <input
+                    id="catalog-search"
+                    name="catalogSearch"
+                    type="search"
+                    placeholder="Ej. multiuso, baño, pisos"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="sort-field" for="catalog-sort">
+                  <span>Ordenar</span>
+                  <select id="catalog-sort" name="catalogSort">
+                    <option value="featured">Destacados</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                    <option value="name">Nombre A-Z</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="catalog-note" role="note">
+                Checkout de prueba: no solicita datos reales de tarjeta. El objetivo es que
+                los clientes puedan recorrer la experiencia completa con confianza.
+              </div>
+
+              <div class="results-empty" id="results-empty" hidden>
+                <strong>No encontramos productos con esa búsqueda.</strong>
+                <p>Probá con otra categoría o limpiá el buscador para volver a ver todo el catálogo.</p>
+              </div>
+
+              <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-view" data-view="checkout">
+          <div class="checkout-grid">
+            <section class="order-panel">
+              <div class="section-intro">
+                <div>
+                  <p class="eyebrow">Carrito</p>
+                  <h2>Tu pedido</h2>
+                  <p>Revisá cantidades, subtotal, envío y estimación antes de confirmar.</p>
+                </div>
+              </div>
+
+              <div class="cart-empty-state" id="cart-empty-state">
+                <strong>Tu carrito está vacío.</strong>
+                <p>
+                  Volvé al catálogo, elegí un producto y la app te va a traer nuevamente
+                  al checkout con el pedido listo para probar.
+                </p>
+                <button class="button button-ghost" type="button" data-view-target="catalog">
+                  Ir al catálogo
+                </button>
+              </div>
+
+              <div class="completed-order-state" id="completed-order-state" hidden>
+                <strong>Último pedido generado</strong>
+                <p id="completed-order-text">
+                  Ya quedó armado un resumen del pedido para continuar la conversación comercial.
+                </p>
+                <div class="completed-order-summary" id="completed-order-summary"></div>
+                <button class="button button-ghost" type="button" data-view-target="catalog">
+                  Ver catálogo otra vez
+                </button>
+              </div>
+
+              <div class="cart-content" id="cart-content" hidden>
+                <div class="cart-items" id="cart-items"></div>
+
+                <div class="summary-card">
+                  <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal-amount">$0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Envío</span>
+                    <strong id="shipping-amount">$0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Entrega estimada</span>
+                    <strong id="delivery-estimate">24/48 h hábiles</strong>
+                  </div>
+                  <div class="summary-row total">
+                    <span>Total</span>
+                    <strong id="total-amount">$0</strong>
+                  </div>
+                  <p class="summary-caption" id="summary-caption">
+                    Envío bonificado a partir de $20.000.
+                  </p>
+                </div>
+
+                <button
+                  class="button button-ghost full-width"
+                  type="button"
+                  data-view-target="catalog"
+                >
+                  Seguir comprando
+                </button>
+              </div>
+            </section>
+
+            <section class="payment-panel">
+              <div class="section-intro">
+                <div>
+                  <p class="eyebrow">Checkout</p>
+                  <h2>Confirmación del pedido</h2>
+                  <p>
+                    Este flujo está pensado para presentación comercial. El cliente puede
+                    completar sus datos, elegir medio de pago y recibir un resumen listo
+                    para continuar por WhatsApp o integrar una pasarela real después.
+                  </p>
+                </div>
+              </div>
+
+              <div class="payment-empty-state" id="payment-empty-state">
+                <strong>Elegí un producto para habilitar el checkout.</strong>
+                <p>
+                  Cuando agregues algo al carrito, se activa el formulario y el resumen del pedido.
+                </p>
+              </div>
+
+              <div class="payment-ready" id="payment-ready" hidden>
+                <div class="trust-card">
+                  <strong>Prueba segura</strong>
+                  <ul class="trust-list">
+                    <li>No pedimos datos reales de tarjeta.</li>
+                    <li>La experiencia se puede mostrar tal cual a clientes.</li>
+                    <li>Después se puede conectar Mercado Pago, Stripe o similar.</li>
+                  </ul>
+                </div>
+
+                <form class="checkout-form" id="checkout-form">
+                  <label class="field">
+                    <span>Nombre</span>
+                    <input type="text" name="customerName" placeholder="Tu nombre" required />
+                  </label>
+
+                  <label class="field">
+                    <span>Email</span>
+                    <input
+                      type="email"
+                      name="customerEmail"
+                      placeholder="nombre@email.com"
+                      required
+                    />
+                  </label>
+
+                  <label class="field">
+                    <span>Teléfono</span>
+                    <input
+                      type="tel"
+                      name="customerPhone"
+                      placeholder="+54 9 11 0000 0000"
+                      required
+                    />
+                  </label>
+
+                  <label class="field">
+                    <span>Dirección de entrega</span>
+                    <input
+                      type="text"
+                      name="customerAddress"
+                      placeholder="Calle, número y ciudad"
+                      required
+                    />
+                  </label>
+
+                  <label class="field">
+                    <span>Notas del pedido</span>
+                    <textarea
+                      name="customerNotes"
+                      rows="4"
+                      placeholder="Ej. franja horaria, referencia del domicilio o comentario comercial"
+                    ></textarea>
+                  </label>
+
+                  <div class="payment-methods" role="radiogroup" aria-label="Medios de pago">
+                    <button
+                      class="payment-method is-selected"
+                      type="button"
+                      data-payment="Visa"
+                      aria-pressed="true"
+                    >
+                      <span class="payment-method-badge payment-method-visa">Visa</span>
+                      <small>Crédito o débito</small>
+                    </button>
+                    <button
+                      class="payment-method"
+                      type="button"
+                      data-payment="Mastercard"
+                      aria-pressed="false"
+                    >
+                      <span class="payment-method-badge payment-method-mastercard">Mastercard</span>
+                      <small>Pago online seguro</small>
+                    </button>
+                  </div>
+
+                  <div class="security-note">
+                    <strong>Checkout listo para demo</strong>
+                    <p>
+                      Al confirmar, generamos un pedido de prueba con número, resumen y acceso
+                      directo para continuar la conversación comercial.
+                    </p>
+                  </div>
+
+                  <button class="button button-primary full-width" id="pay-button" type="submit">
+                    Confirmar pedido de prueba
+                  </button>
+                </form>
+
+                <div class="success-card" id="success-card" hidden aria-live="polite">
+                  <p class="eyebrow">Pedido generado</p>
+                  <h3>Tu prueba quedó registrada.</h3>
+                  <p class="success-order-id" id="success-order-id">Pedido #CND-0000</p>
+                  <p id="success-message">
+                    Recibirás un resumen por correo con el detalle de la compra.
+                  </p>
+                  <div class="success-summary" id="success-summary"></div>
+                  <div class="success-actions">
+                    <button class="button button-primary" id="whatsapp-button" type="button">
+                      Enviar resumen por WhatsApp
+                    </button>
+                    <button class="button button-ghost" id="new-order-button" type="button">
+                      Hacer una nueva compra
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div>
+          <strong>clean&amp;deco</strong>
+          <p>Showroom estático con catálogo, carrito y checkout de prueba listo para publicación.</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link" data-view-target="catalog">Ver catálogo</button>
+          <button type="button" class="footer-link" data-view-target="checkout">Abrir checkout</button>
+          <a class="footer-link" href="mailto:ventas@cleananddeco.com">Email comercial</a>
+          <a
+            class="footer-link"
+            href="https://wa.me/?text=Hola%2C%20quiero%20conocer%20clean%26deco"
+            target="_blank"
+            rel="noreferrer"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </footer>
+
+      <div class="floating-cart" id="floating-cart" hidden>
+        <div class="floating-cart-copy">
+          <strong id="floating-cart-title">1 producto en carrito</strong>
+          <span id="floating-cart-total">$0</span>
+        </div>
+        <button class="button button-primary" type="button" data-view-target="checkout">
+          Ir al checkout
+        </button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
